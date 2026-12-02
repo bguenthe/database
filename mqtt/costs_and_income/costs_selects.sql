@@ -14,13 +14,12 @@ where 1=1
 --and type = 'beauty'
 and lower(comment) like '%kippen%'
 GROUP BY type, jahr, monat
-ORDER BY jahr, monat;
+--ORDER BY jahr, monat
+union all
+select type, 0, 0, sum(costs) AS costs
+FROM costs_view
+where lower(comment) like '%kippen%'
+GROUP BY type;
 
 select * from costs_view where type = 'beauty' order by costs desc;
 
-min_max_kippen as
-         (select min(recordDateTime)::date kleinstes_datum,
-                 max(recordDateTime)::date größtest_datum
-          from costs_view
-          where 1 = 1
-            and lower(comment) like '%kippen%'),
